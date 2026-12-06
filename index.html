@@ -46,6 +46,19 @@ button{font-family:inherit;cursor:pointer;border:0}
 .nav::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;background:#1a3a2d;color:#eee;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;white-space:nowrap}
 .chip.on{background:var(--red);color:#fff}
+.chip.hot{background:#f5b301;color:#0f2a20;font-weight:800;animation:pulse 1.8s infinite}
+.chip.hot.on{background:var(--red);color:#fff}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(245,179,1,.65)}70%{box-shadow:0 0 0 10px rgba(245,179,1,0)}100%{box-shadow:0 0 0 0 rgba(245,179,1,0)}}
+.semiB{display:block;width:100%;margin-top:14px;border-radius:22px;overflow:hidden;position:relative;background:linear-gradient(125deg,#0f2a20 0%,#1d5139 100%);color:#fff;padding:16px 16px 18px;text-align:left;box-shadow:0 10px 26px rgba(15,42,32,.28);border:2px solid #f5b301}
+.semiB .r1{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.semiB .tg{background:#f5b301;color:#0f2a20;font-weight:800;font-size:11px;letter-spacing:.4px;padding:4px 10px;border-radius:999px;text-transform:uppercase;white-space:nowrap}
+.semiB .ims{display:flex;flex:0 0 auto}
+.semiB .ims img{width:50px;height:50px;border-radius:50%;object-fit:cover;border:3px solid #163d2c;margin-left:-16px;background:#163d2c}
+.semiB .ims img:first-child{margin-left:0}
+.semiB .h3{display:block;font-weight:900;font-size:22px;line-height:1.05;margin-top:10px;color:#fff}
+.semiB .p{display:block;font-size:12.5px;color:#cfe7da;margin-top:6px;line-height:1.35}
+.semiB .go2{display:inline-block;margin-top:12px;background:#f5b301;color:#0f2a20;font-weight:800;font-size:14px;padding:10px 16px;border-radius:999px;animation:pulse 1.8s infinite}
+.slide[data-c]{cursor:pointer}
 .chip.promo{background:var(--red);color:#fff;box-shadow:0 0 0 2px rgba(47,168,101,.35)}
 
 /* hero slider */
@@ -277,6 +290,13 @@ button{font-family:inherit;cursor:pointer;border:0}
         <div class="dots" id="dots"></div>
       </div>
 
+      <button class="semiB" id="semiB" type="button" data-c="semi">
+        <span class="r1"><span class="tg" data-i="semiTag"></span><span class="ims"><img src="s03.webp?v=7" alt="" decoding="async"><img src="s05.webp?v=7" alt="" decoding="async"><img src="s10.webp?v=7" alt="" decoding="async"></span></span>
+        <span class="h3" data-i="semiH"></span>
+        <span class="p" data-i="semiP"></span>
+        <span class="go2" data-i="semiBtn"></span>
+      </button>
+
       <div class="sec"><h2 id="gridTitle">Популярные блюда</h2><button class="sec a" id="allBtn" type="button" style="color:var(--red);font-weight:700;font-size:13px;background:none" data-i="all">Все блюда →</button></div>
       <div class="grid" id="grid"></div>
     </div>
@@ -349,6 +369,7 @@ var CFG = {
   recommend: ["r10_01","r02_08","r08_06","r16_04"],
   slides: [
     { big:"39 000", h:{ru:"Что на обед?",uz:"Tushlikka nima?"}, p:{ru:"Горячее блюдо + салат и хлеб в подарок. Доставка с 12:00 до 13:00.",uz:"Issiq taom + salat va non sovg'a. Yetkazib berish 12:00 dan 13:00 gacha."}, img:"c02.webp?v=7", go:"cat1" },
+    { big:"", h:{ru:"🥟 Полуфабрикаты",uz:"🥟 Yarim tayyor mahsulotlar"}, p:{ru:"Самса, пельмени, котлеты, долма и тесто — готовьте дома.",uz:"Somsa, chuchvara, kotlet, dolma va xamir — uyda pishiring."}, img:"s03.webp?v=7", go:"semi", btn:1 },
     { big:{ru:"0 сум",uz:"0 so'm"}, h:{ru:"доставка до 2 км",uz:"2 km gacha yetkazib berish"}, p:{ru:"В радиусе 2 км от ресторана — бесплатно. Дальше отправляем Яндексом, доставку оплачивает клиент.",uz:"Restorandan 2 km radiusda — bepul. Undan uzoqqa Yandex orqali yuboramiz, yetkazib berishni mijoz to'laydi."}, img:"b_set.webp?v=7", go:"rc08" },
     { big:"", h:{ru:"Самарканд зиғир оши",uz:"Samarqand zig'ir oshi"}, p:{ru:"Фирменный обеденный плов каждый день с 11:00 до 15:00.",uz:"Har kuni 11:00 dan 15:00 gacha maxsus tushlik oshi."}, img:"b_osh.webp?v=7", go:"rc07" },
     { big:"Smoky", h:{ru:"мясо из смокера",uz:"smokerdagi go'sht"}, p:{ru:"Брискет Smoky Bull и баранина, томлённые на древесном дыму.",uz:"Smoky Bull brisketi va qo'y go'shti yog'och tutunida dimlangan."}, img:"b_bull.webp?v=7", go:"rc07" }
@@ -361,6 +382,7 @@ var T = {
     yourOrder:"Ваш заказ", deliv:"🚗 Доставка", pick:"🏃 Самовывоз", name:"Имя", eName:"Введите имя", phone:"Телефон", ePhone:"Номер полностью: +998 XX XXX XX XX",
     mapL:"📍 Отметьте точку доставки на карте", mapHint:"Нажмите на карту или передвиньте метку", mapOk:"✅ Точка выбрана", geoBtn:"🎯 Моё место", geoErr:"Не удалось определить местоположение. Отметьте точку на карте вручную.", eMap:"Отметьте адрес на карте", addrL:"Дом, подъезд, квартира, ориентир", addrP:"Улица, дом, кв., ориентир", eAddr:"Укажите адрес", comm:"Комментарий", commP:"Время доставки, подъезд, пожелания…",
     order:"Оформить заказ →", sending:"Отправляем…", note:"Заказ уйдёт в ресторан, менеджер перезвонит для подтверждения.",
+    semiTag:"🥟 Готовьте дома", semiH:"Полуфабрикаты Driada", semiP:"Самса, пельмени, котлеты, долма, голубцы и домашнее тесто — закажите и приготовьте дома.", semiBtn:"Смотреть полуфабрикаты →", semiS:"Самса, пельмени, котлеты, долма и тесто — готовьте дома.", close:"✕ Закрыть", sentNote:"✅ Заказ №{id} уже передан в ресторан. Осталось оплатить {sum} и нажать «Я оплатил(а)».",
     popular:"🔥 Популярное", popTitle:"Популярные блюда", found:"Поиск", nothing:"Ничего не найдено 🤷", more:"Подробнее →", toCart:"В корзину", added:"✅ Добавлено: ",
     empty:"Корзина пуста. Добавьте блюда из меню 🍽", sDishes:"Блюда", sDeliv:"Доставка", free:"бесплатно 🎉", tariff:"не входит в сумму", sPick:"Самовывоз", freeW:"бесплатно", total:"Итого",
     freeOk:"🎉 Доставка бесплатная!", freeMore:"🚗 В радиусе 2 км доставка бесплатная. Дальше вызываем Яндекс — доставку оплачивает клиент курьеру. В сумму заказа доставка не входит.", sum:"сум",
@@ -379,6 +401,7 @@ var T = {
     yourOrder:"Buyurtmangiz", deliv:"🚗 Yetkazib berish", pick:"🏃 Olib ketish", name:"Ism", eName:"Ismingizni kiriting", phone:"Telefon", ePhone:"To'liq raqam: +998 XX XXX XX XX",
     mapL:"📍 Yetkazish nuqtasini xaritada belgilang", mapHint:"Xaritaga bosing yoki belgini suring", mapOk:"✅ Nuqta tanlandi", geoBtn:"🎯 Mening joyim", geoErr:"Joylashuvni aniqlab bo'lmadi. Nuqtani xaritada qo'lda belgilang.", eMap:"Manzilni xaritada belgilang", addrL:"Uy, podyezd, xonadon, mo'ljal", addrP:"Ko'cha, uy, xonadon, mo'ljal", eAddr:"Manzilni kiriting", comm:"Izoh", commP:"Yetkazish vaqti, podyezd, istaklar…",
     order:"Buyurtma berish →", sending:"Yuborilmoqda…", note:"Buyurtma restoranga yuboriladi, menejer tasdiqlash uchun qo'ng'iroq qiladi.",
+    semiTag:"🥟 Uyda pishiring", semiH:"Driada yarim tayyor mahsulotlari", semiP:"Somsa, chuchvara, kotletlar, dolma, golubtsi va uy xamiri — buyurtma bering va uyda pishiring.", semiBtn:"Yarim tayyor mahsulotlarni ko'rish →", semiS:"Somsa, chuchvara, kotlet, dolma va xamir — uyda pishiring.", close:"✕ Yopish", sentNote:"✅ №{id} buyurtma restoranga yuborildi. {sum} to'lab, «To'ladim» tugmasini bosing.",
     popular:"🔥 Ommabop", popTitle:"Ommabop taomlar", found:"Qidiruv", nothing:"Hech narsa topilmadi 🤷", more:"Batafsil →", toCart:"Savatga", added:"✅ Qo'shildi: ",
     empty:"Savat bo'sh. Menyudan taom qo'shing 🍽", sDishes:"Taomlar", sDeliv:"Yetkazib berish", free:"bepul 🎉", tariff:"summaga kirmaydi", sPick:"Olib ketish", freeW:"bepul", total:"Jami",
     freeOk:"🎉 Yetkazib berish bepul!", freeMore:"🚗 2 km radiusda yetkazib berish bepul. Undan uzoqqa Yandex chaqiramiz — yetkazib berishni mijoz kuryerga to'laydi. Buyurtma summasiga yetkazib berish kirmaydi.", sum:"so'm",
@@ -436,8 +459,9 @@ function price(i) { return '<span class="price">' + money(i.p) + ' <small>' + L(
 
 function renderNav() {
   var pop = '<button class="chip' + (curCat === null && !query ? " on" : "") + '" data-c="">' + L("popular") + '</button>', h = "";
-  CATS.forEach(function (c, n) { h += '<button class="chip' + (curCat === c.id ? " on" : "") + '" data-c="' + c.id + '">' + c.e + " " + esc(ct(c)) + "</button>"; if (n === 0) h += pop; });
+  CATS.forEach(function (c, n) { h += '<button class="chip' + (c.id === "semi" ? " hot" : "") + (curCat === c.id ? " on" : "") + '" data-c="' + c.id + '">' + c.e + " " + esc(ct(c)) + "</button>"; if (n === 1) h += pop; });
   $("nav").innerHTML = h;
+  $("semiB").style.display = curCat === "semi" ? "none" : "";
 }
 
 function renderGrid() {
@@ -475,7 +499,7 @@ var slideCur = 0, slideTimer = null;
 function renderSlides() {
   var h = "", d = "";
   CFG.slides.forEach(function (s, n) {
-    h += '<div class="slide"><img src="' + s.img + '" alt=""><div class="tx">' + (tr(s.big) ? '<div class="big">' + esc(tr(s.big)) + '</div>' : "") + '<div class="h">' + esc(tr(s.h)) + "</div><p>" + esc(tr(s.p)) + '</p></div></div>';
+    h += '<div class="slide"' + (s.go ? ' data-c="' + s.go + '"' : "") + '><img src="' + s.img + '" alt=""><div class="tx">' + (tr(s.big) ? '<div class="big">' + esc(tr(s.big)) + '</div>' : "") + '<div class="h">' + esc(tr(s.h)) + "</div><p>" + esc(tr(s.p)) + "</p>" + (s.btn ? '<span class="more">' + L("more") + "</span>" : "") + '</div></div>';
     d += "<i" + (n === slideCur ? ' class="on"' : "") + "></i>";
   });
   $("slides").innerHTML = h; $("dots").innerHTML = d;
@@ -534,7 +558,9 @@ function renderCart() {
   if (type === "d" && keys.length) initMap();
 }
 
-function openCart() { $("doneBox").style.display = "none"; $("payStep").style.display = "none"; $("cartBox").style.display = ""; renderCart(); $("sheet").classList.add("on"); document.body.style.overflow = "hidden"; }
+function openCart() {
+  if (ORDER && ORDER.mid && !count()) { showPay(); $("sheet").classList.add("on"); document.body.style.overflow = "hidden"; return; }
+  $("doneBox").style.display = "none"; $("payStep").style.display = "none"; $("cartBox").style.display = ""; renderCart(); $("sheet").classList.add("on"); document.body.style.overflow = "hidden"; }
 function closeCart() { $("sheet").classList.remove("on"); document.body.style.overflow = ""; }
 
 function fmtPhone(v) {
@@ -545,26 +571,36 @@ function fmtPhone(v) {
 
 function orderId() { var d = new Date(); return String(d.getDate()).padStart(2, "0") + String(d.getHours()).padStart(2, "0") + String(d.getMinutes()).padStart(2, "0") + "-" + Math.floor(Math.random() * 90 + 10); }
 
-var PAID = false, ORDER = null;
-function buildText(id, n, ph, a, c) {
-  var lines = ["🆕 Новый заказ с сайта №" + id, ""];
-  lines.push("👤 " + n);
-  lines.push("📞 " + ph);
-  lines.push(type === "d" ? "🚗 Доставка: " + a : "🏃 Самовывоз");
-  if (type === "d" && ORDER && ORDER.pin) { var pl = ORDER.pin; lines.push("📍 На карте: https://yandex.uz/maps/?pt=" + pl[1].toFixed(6) + "," + pl[0].toFixed(6) + "&z=17&l=map"); }
-  lines.push("🌐 Язык клиента: " + (lang === "uz" ? "узбекский" : "русский"));
+var ORDER = null;
+function tg(method, params) {
+  var body = new URLSearchParams(); for (var k in params) body.append(k, params[k]);
+  return fetch("https://api.telegram.org/bot" + CFG.token + "/" + method, { method: "POST", body: body }).then(function (r) { return r.json(); });
+}
+function buildText(paid) {
+  var o = ORDER, lines = [(paid ? "✅ Заказ ОПЛАЧЕН №" : "🆕 Новый заказ с сайта №") + o.id, ""];
+  lines.push("👤 " + o.n);
+  lines.push("📞 " + o.ph);
+  lines.push(o.type === "d" ? "🚗 Доставка: " + o.a : "🏃 Самовывоз");
+  if (o.type === "d" && o.pin) lines.push("📍 На карте: https://yandex.uz/maps/?pt=" + o.pin[1].toFixed(6) + "," + o.pin[0].toFixed(6) + "&z=17&l=map");
+  lines.push("🌐 Язык клиента: " + (o.lang === "uz" ? "узбекский" : "русский"));
   lines.push("", "🧾 Заказ:");
-  Object.keys(cart).forEach(function (k) { var i = ITEMS[k]; lines.push("• " + i.n + " × " + cart[k] + " = " + money(i.p * cart[k]) + " сум"); });
-  lines.push("", "Блюд: " + count() + " шт.");
-  lines.push("💰 Итого: " + money(total()) + " сум");
-  if (type === "d") lines.push("🚗 Доставка: до 2 км — за счёт ресторана, дальше Яндекс за счёт клиента (в сумму не входит)");
-  lines.push("", "💳 Статус: Оплачено✅\n(клиент нажал «Я оплатил» — сверьте поступление " + money(total()) + " сум в Click / Payme)");
-  if (hasSets()) lines.push("⏰ В заказе «Что на обед?»: доставка с 12:00 до 13:00");
-  if (c) lines.push("", "💬 " + c);
+  lines = lines.concat(o.items);
+  lines.push("", "Блюд: " + o.cnt + " шт.");
+  lines.push("💰 Итого: " + money(o.sum) + " сум");
+  if (o.type === "d") lines.push("🚗 Доставка: до 2 км — за счёт ресторана, дальше Яндекс за счёт клиента (в сумму не входит)");
+  if (paid) lines.push("", "💳 Статус: Оплачено ✅\n(клиент нажал «Я оплатил» — сверьте поступление " + money(o.sum) + " сум в Click / Payme)");
+  else lines.push("", "💳 Статус: ⏳ ожидает оплаты\n(клиент перешёл к оплате. Если в Click / Payme пришли " + money(o.sum) + " сум, а подтверждения нет — заказ оплачен, просто клиент не вернулся на сайт. Позвоните клиенту.)");
+  if (o.sets) lines.push("⏰ В заказе «Что на обед?»: доставка с 12:00 до 13:00");
+  if (o.c) lines.push("", "💬 " + o.c);
   return lines.join("\n");
 }
 
-function setSending(on) { sending = on; ["payDone"].forEach(function (k) { $(k).disabled = on; }); $("payDone").textContent = on ? L("sending") : L("payDone"); }
+function setSending(on) {
+  sending = on; $("payDone").disabled = on; $("go").disabled = on;
+  $("payDone").textContent = on ? L("sending") : L("payDone");
+  $("go").textContent = on ? L("sending") : L("order");
+}
+function savePending() { try { if (ORDER && ORDER.mid) localStorage.setItem("driada_pending", JSON.stringify(ORDER)); else localStorage.removeItem("driada_pending"); } catch (e) {} }
 
 function submit() {
   if (sending) return;
@@ -575,50 +611,63 @@ function submit() {
   if (!(okN && okP && okA && okM) || !count()) return;
   try { var last = +localStorage.getItem("driada_last") || 0; if (Date.now() - last < 60000) { alert(L("wait")); return; } } catch (e) {}
   try { localStorage.setItem("driada_user", JSON.stringify({ n: n, ph: ph, a: a, pin: PIN })); } catch (e) {}
-  ORDER = { n: n.slice(0, 60), ph: ph, a: a.slice(0, 250), c: c.slice(0, 400), pin: type === "d" ? PIN : null };
-  showPay();
+  ORDER = { id: orderId(), n: n.slice(0, 60), ph: ph, a: a.slice(0, 250), c: c.slice(0, 400), pin: type === "d" ? PIN : null, type: type, lang: lang,
+    items: Object.keys(cart).map(function (k) { var i = ITEMS[k]; return "• " + i.n + " × " + cart[k] + " = " + money(i.p * cart[k]) + " сум"; }),
+    cnt: count(), sum: total(), sets: hasSets(), t: Date.now() };
+  sendOrder();
+}
+
+/* 1) Заказ уходит в группу СРАЗУ, ещё до оплаты */
+function sendOrder() {
+  var h = new Date().getHours(); if (h < 11 || h >= 23) toast(L("closed"));
+  setSending(true);
+  tg("sendMessage", { chat_id: CFG.chat, text: buildText(false) })
+    .then(function (j) {
+      setSending(false);
+      if (!j || !j.ok) throw new Error((j && j.description) || "error");
+      ORDER.mid = j.result.message_id;
+      if (ORDER.pin) tg("sendLocation", { chat_id: CFG.chat, latitude: ORDER.pin[0], longitude: ORDER.pin[1], reply_to_message_id: ORDER.mid }).catch(function () {});
+      try { localStorage.setItem("driada_last", String(Date.now())); } catch (e) {}
+      cart = {}; save(); refreshCtl(); $("c").value = ""; savePending();
+      showPay();
+    })
+    .catch(function (e) { setSending(false); alert(L("err") + CFG.phone + "\n\n(" + ((e && e.message) || e) + ")"); });
 }
 
 function showPay() {
   $("cartBox").style.display = "none"; $("doneBox").style.display = "none"; $("payStep").style.display = "";
   renderPay(); $("sheet").querySelector(".panel").scrollTop = 0;
 }
-function hidePay() { $("payStep").style.display = "none"; $("cartBox").style.display = ""; renderCart(); }
+function hidePay() { closeCart(); }
 
-function send(paid) {
-  if (sending || !ORDER) return;
-  PAID = paid;
-  var h = new Date().getHours(); if (h < 11 || h >= 23) toast(L("closed"));
-  var id = orderId();
-  var body = new URLSearchParams();
-  body.append("chat_id", CFG.chat);
-  body.append("text", buildText(id, ORDER.n, ORDER.ph, ORDER.a, ORDER.c));
+/* 2) «Я оплатил» — тот же заказ в группе помечается как оплаченный + отдельное уведомление */
+function confirmPaid() {
+  if (sending || !ORDER || !ORDER.mid) return;
   setSending(true);
-  fetch("https://api.telegram.org/bot" + CFG.token + "/sendMessage", { method: "POST", body: body })
-    .then(function (r) { return r.json(); })
-    .then(function (j) {
-      setSending(false);
-      if (!j || !j.ok) throw new Error((j && j.description) || "error");
-      if (ORDER && ORDER.pin) { var lb = new URLSearchParams(); lb.append("chat_id", CFG.chat); lb.append("latitude", ORDER.pin[0]); lb.append("longitude", ORDER.pin[1]); lb.append("reply_to_message_id", j.result.message_id); fetch("https://api.telegram.org/bot" + CFG.token + "/sendLocation", { method: "POST", body: lb }).catch(function () {}); }
-      try { localStorage.setItem("driada_last", String(Date.now())); } catch (e) {}
-      cart = {}; save(); refreshCtl(); $("c").value = ""; ORDER = null;
-      $("payStep").style.display = "none"; $("cartBox").style.display = "none";
-      $("doneBox").style.display = "";
-      $("doneBox").innerHTML = '<div class="done"><div class="ic">✅</div><h3>' + L("okH") + '</h3><p>' + esc(L(paid ? "okP2" : "okP3").replace("{id}", id)) + '</p><button class="go" type="button" id="backMenu">' + L("okBtn") + '</button></div>';
-      $("backMenu").addEventListener("click", closeCart);
-    })
-    .catch(function (e) { setSending(false); alert(L("err") + CFG.phone + "\n\n(" + ((e && e.message) || e) + ")"); });
+  var o = ORDER;
+  Promise.all([
+    tg("editMessageText", { chat_id: CFG.chat, message_id: o.mid, text: buildText(true) }).catch(function () { return null; }),
+    tg("sendMessage", { chat_id: CFG.chat, reply_to_message_id: o.mid, text: "💳 Клиент подтвердил оплату заказа №" + o.id + " — " + money(o.sum) + " сум. Сверьте поступление в Click / Payme." }).catch(function () { return null; })
+  ]).then(function (r) {
+    setSending(false);
+    if (!((r[0] && r[0].ok) || (r[1] && r[1].ok))) throw new Error((r[1] && r[1].description) || "network");
+    ORDER = null; savePending();
+    $("payStep").style.display = "none"; $("cartBox").style.display = "none";
+    $("doneBox").style.display = "";
+    $("doneBox").innerHTML = '<div class="done"><div class="ic">✅</div><h3>' + L("okH") + '</h3><p>' + esc(L("okP2").replace("{id}", o.id)) + '</p><button class="go" type="button" id="backMenu">' + L("okBtn") + '</button></div>';
+    $("backMenu").addEventListener("click", closeCart);
+  }).catch(function (e) { setSending(false); alert(L("err") + CFG.phone + "\n\n(" + ((e && e.message) || e) + ")"); });
 }
 
 function renderPay() {
-  var sm = money(total()) + " " + L("sum");
+  var sm = money(ORDER ? ORDER.sum : total()) + " " + L("sum");
   $("payH").textContent = L("payH");
-  $("payBody").innerHTML = '<div class="psum"><span>' + L("total") + "</span><b>" + sm + "</b></div>" +
+  $("payBody").innerHTML = (ORDER && ORDER.mid ? '<div class="hint ok" style="margin:0 0 10px">' + esc(L("sentNote").replace("{id}", ORDER.id).replace("{sum}", sm)) + "</div>" : "") + '<div class="psum"><span>' + L("total") + "</span><b>" + sm + "</b></div>" +
     "<p>" + esc(L("payP").replace("{sum}", sm)) + "</p>" +
     '<a class="clickbtn" href="' + CFG.clickUrl + '" target="_blank" rel="noopener"><span class="cl">Click</span>' + L("clickBtn") + "</a>" +
     '<div class="qrbox"><h5>' + L("paymeH") + '</h5><img src="' + CFG.qrPayme + '" alt="QR Payme"><p>' + esc(L("paymeP")) + '</p><a class="saveqr" href="' + CFG.qrPayme + '" download="Driada_QR_Payme.png">' + L("saveQr") + "</a></div>" +
     '<p class="pn">' + esc(L("payNote")) + "</p>";
-  $("payDone").textContent = L("payDone"); $("payBack").textContent = L("payBack");
+  $("payDone").textContent = L("payDone"); $("payBack").textContent = L("close");
 }
 
 var dishId = null;
@@ -681,7 +730,7 @@ $("ph").addEventListener("input", function () {
 });
 $("ph").addEventListener("focus", function () { if (!this.value) this.value = "+998 "; caretEnd(this); });
 $("go").addEventListener("click", submit);
-$("payDone").addEventListener("click", function () { send(true); });
+$("payDone").addEventListener("click", confirmPaid);
 
 var PIN = null, MAP = null, MK = null, LF = 0, LL = null;
 try { var u0 = JSON.parse(localStorage.getItem("driada_user") || "{}"); if (u0.pin && u0.pin.length === 2) PIN = u0.pin; } catch (e) {}
@@ -724,7 +773,9 @@ $("geoBtn").addEventListener("click", locateMe);
 $("payBack").addEventListener("click", hidePay);
 try { var u = JSON.parse(localStorage.getItem("driada_user") || "null"); if (u) { $("n").value = u.n || ""; $("ph").value = u.ph || ""; $("a").value = u.a || ""; } } catch (e) {}
 
+try { var pd = JSON.parse(localStorage.getItem("driada_pending") || "null"); if (pd && pd.mid && Date.now() - pd.t < 3 * 3600 * 1000) ORDER = pd; else localStorage.removeItem("driada_pending"); } catch (e) {}
 initSlider(); applyLang();
+if (ORDER && ORDER.mid && !count()) openCart();
 </script>
 </body>
 </html>
