@@ -61,6 +61,15 @@ button{font-family:inherit;cursor:pointer;border:0}
 .slide[data-c]{cursor:pointer}
 .chip.promo{background:var(--red);color:#fff;box-shadow:0 0 0 2px rgba(47,168,101,.35)}
 
+/* новогодняя акция: брискет */
+.promo{display:none;margin-top:14px;width:100%;max-width:520px;margin-left:auto;margin-right:auto;padding:0;border:0;background:none;text-align:left;cursor:pointer}
+.promo.on{display:block}
+.promo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:22px 22px 0 0;background:#1a0f0c}
+.promo .pb{display:block;background:linear-gradient(90deg,#7a1418,#b3262b);color:#fff;font-weight:800;font-size:15px;line-height:1.3;padding:12px 16px;border-radius:0 0 22px 22px;text-align:center;box-shadow:0 10px 26px rgba(122,20,24,.3)}
+.promo:active{transform:scale(.99)}
+.price s{color:#9a9a9a;font-weight:600;font-size:.78em;margin-right:6px}
+.price.sale{color:#b3262b}
+
 /* hero slider */
 .hero{margin-top:14px;border-radius:22px;overflow:hidden;position:relative;background:var(--black);aspect-ratio:16/7;max-height:200px;width:100%}
 .slides{display:flex;height:100%;transition:transform .45s ease}
@@ -285,6 +294,11 @@ button{font-family:inherit;cursor:pointer;border:0}
 <main class="wrap">
   <div class="layout">
     <div>
+      <button class="promo" id="promo" type="button" aria-label="Смокер брискет со скидкой 10%">
+        <img src="promo_brisket.webp?v=8" alt="Смокер брискет Smoky Bull — 379 000 сум" decoding="async" fetchpriority="high">
+        <span class="pb" data-i="promoBonus"></span>
+      </button>
+
       <div class="hero" id="hero">
         <div class="slides" id="slides"></div>
         <div class="dots" id="dots"></div>
@@ -367,6 +381,10 @@ var CFG = {
   phone: "+998 99 010 22 20",
   popular: ["c01","c02","c03","c07","s03","s10","r07_01","r02_03","r08_11","r09_03","r02_07","r07_03"],
   recommend: ["r10_01","r02_08","r08_06","r16_04"],
+  // Новогодняя акция: брискет −10% + бесплатная доставка по Ташкенту.
+  // Баннер и скидка работают с from 00:00 до конца дня to (время Ташкента), потом исчезают сами.
+  // Посмотреть заранее: weblick.github.io/Driada/?promo=1
+  promo: { id: "r07_01", price: 379000, from: "2026-12-20", to: "2026-12-30" },
   slides: [
     { big:"39 000", h:{ru:"Что на обед?",uz:"Tushlikka nima?"}, p:{ru:"Горячее блюдо + салат и хлеб в подарок. Доставка с 12:00 до 13:00.",uz:"Issiq taom + salat va non sovg'a. Yetkazib berish 12:00 dan 13:00 gacha."}, img:"c02.webp?v=7", go:"cat1" },
     { big:"", h:{ru:"🥟 Полуфабрикаты",uz:"🥟 Yarim tayyor mahsulotlar"}, p:{ru:"Самса, пельмени, котлеты, долма и тесто — готовьте дома.",uz:"Somsa, chuchvara, kotlet, dolma va xamir — uyda pishiring."}, img:"s03.webp?v=7", go:"semi", btn:1 },
@@ -385,7 +403,7 @@ var T = {
     semiTag:"🥟 Готовьте дома", semiH:"Полуфабрикаты Driada", semiP:"Самса, пельмени, котлеты, долма, голубцы и домашнее тесто — закажите и приготовьте дома.", semiBtn:"Смотреть полуфабрикаты →", semiS:"Самса, пельмени, котлеты, долма и тесто — готовьте дома.", close:"✕ Закрыть", sentNote:"✅ Заказ №{id} уже передан в ресторан. Осталось оплатить {sum} и нажать «Я оплатил(а)».",
     popular:"🔥 Популярное", popTitle:"Популярные блюда", found:"Поиск", nothing:"Ничего не найдено 🤷", more:"Подробнее →", toCart:"В корзину", added:"✅ Добавлено: ",
     empty:"Корзина пуста. Добавьте блюда из меню 🍽", sDishes:"Блюда", sDeliv:"Доставка", free:"бесплатно 🎉", tariff:"не входит в сумму", sPick:"Самовывоз", freeW:"бесплатно", total:"Итого",
-    freeOk:"🎉 Доставка бесплатная!", freeMore:"🚗 В радиусе 2 км доставка бесплатная. Дальше вызываем Яндекс — доставку оплачивает клиент курьеру. В сумму заказа доставка не входит.", sum:"сум",
+    freeOk:"🎉 Доставка бесплатная!", promoBonus:"🎁 Бонус: доставка по Ташкенту бесплатно!", promoFree:"🎁 В заказе брискет по акции — доставка по Ташкенту бесплатная!", freeMore:"🚗 В радиусе 2 км доставка бесплатная. Дальше вызываем Яндекс — доставку оплачивает клиент курьеру. В сумму заказа доставка не входит.", sum:"сум",
     okH:"Спасибо, заказ принят!", okP:"Номер заказа: {id}. Менеджер скоро перезвонит для подтверждения.", okBtn:"Вернуться в меню",
     err:"Не удалось отправить заказ. Проверьте интернет и попробуйте ещё раз или позвоните: ", wait:"Заказ уже отправлен. Подождите минуту перед новым заказом.",
     closed:"Заказ принят ✅ Доставка работает с 11:00 до 23:00 — привезём после открытия.",
@@ -404,7 +422,7 @@ var T = {
     semiTag:"🥟 Uyda pishiring", semiH:"Driada yarim tayyor mahsulotlari", semiP:"Somsa, chuchvara, kotletlar, dolma, golubtsi va uy xamiri — buyurtma bering va uyda pishiring.", semiBtn:"Yarim tayyor mahsulotlarni ko'rish →", semiS:"Somsa, chuchvara, kotlet, dolma va xamir — uyda pishiring.", close:"✕ Yopish", sentNote:"✅ №{id} buyurtma restoranga yuborildi. {sum} to'lab, «To'ladim» tugmasini bosing.",
     popular:"🔥 Ommabop", popTitle:"Ommabop taomlar", found:"Qidiruv", nothing:"Hech narsa topilmadi 🤷", more:"Batafsil →", toCart:"Savatga", added:"✅ Qo'shildi: ",
     empty:"Savat bo'sh. Menyudan taom qo'shing 🍽", sDishes:"Taomlar", sDeliv:"Yetkazib berish", free:"bepul 🎉", tariff:"summaga kirmaydi", sPick:"Olib ketish", freeW:"bepul", total:"Jami",
-    freeOk:"🎉 Yetkazib berish bepul!", freeMore:"🚗 2 km radiusda yetkazib berish bepul. Undan uzoqqa Yandex chaqiramiz — yetkazib berishni mijoz kuryerga to'laydi. Buyurtma summasiga yetkazib berish kirmaydi.", sum:"so'm",
+    freeOk:"🎉 Yetkazib berish bepul!", promoBonus:"🎁 Bonus: Toshkent bo'ylab yetkazib berish bepul!", promoFree:"🎁 Buyurtmada aksiyadagi brisket bor — Toshkent bo'ylab yetkazib berish bepul!", freeMore:"🚗 2 km radiusda yetkazib berish bepul. Undan uzoqqa Yandex chaqiramiz — yetkazib berishni mijoz kuryerga to'laydi. Buyurtma summasiga yetkazib berish kirmaydi.", sum:"so'm",
     okH:"Rahmat, buyurtma qabul qilindi!", okP:"Buyurtma raqami: {id}. Menejer tez orada tasdiqlash uchun qo'ng'iroq qiladi.", okBtn:"Menyuga qaytish",
     err:"Buyurtmani yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring yoki qo'ng'iroq qiling: ", wait:"Buyurtma yuborildi. Yangi buyurtmadan oldin bir daqiqa kuting.",
     closed:"Buyurtma qabul qilindi ✅ Yetkazib berish 11:00 dan 23:00 gacha — ochilgandan keyin olib boramiz.",
@@ -428,6 +446,14 @@ function ct(c) { return lang === "uz" ? c.tu : c.t; }
 
 var ITEMS = {}, CATS = window.MENU.cats;
 CATS.forEach(function (c) { c.items.forEach(function (i) { i.cat = c.id; ITEMS[i.id] = i; }); });
+var PROMO = (function () {
+  var P = CFG.promo; if (!P || !ITEMS[P.id]) return null;
+  var now = Date.now(), a = Date.parse(P.from + "T00:00:00+05:00"), b = Date.parse(P.to + "T23:59:59+05:00");
+  var preview = /[?&]promo=1/.test(location.search);
+  if (!preview && (now < a || now > b)) return null;
+  var i = ITEMS[P.id]; i.old = i.p; i.p = P.price; return P;
+})();
+function promoInCart() { return !!(PROMO && cart[PROMO.id]); }
 var cart = {}, curCat = "cat1", query = "", type = "d", sending = false;
 try { var sv = JSON.parse(localStorage.getItem("driada_cart") || "{}"); for (var k in sv) if (ITEMS[k]) cart[k] = sv[k]; } catch (e) {}
 
@@ -447,7 +473,7 @@ function word(n) {
 
 function hasSets() { for (var k in cart) if (ITEMS[k].cat === "cat1") return true; return false; }
 function setCount() { var n = 0; for (var k in cart) if (ITEMS[k].set) n += cart[k]; return n; }
-function freeDel() { return false; }
+function freeDel() { return promoInCart(); }
 function setsBox() { return '<div class="hint big" style="grid-column:1/-1;margin:0 0 4px">' + L("setsInfo") + "</div>"; }
 
 function ctl(id) {
@@ -455,7 +481,7 @@ function ctl(id) {
   if (!q) return '<button class="add" type="button" data-a="+" data-id="' + id + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21.5 8H6"/></svg>' + L("toCart") + '</button>';
   return '<div class="qty"><button type="button" data-a="-" data-id="' + id + '">−</button><span>' + q + '</span><button type="button" data-a="+" data-id="' + id + '">+</button></div>';
 }
-function price(i) { return '<span class="price">' + money(i.p) + ' <small>' + L("sum") + '</small></span>'; }
+function price(i) { return i.old ? '<span class="price sale"><s>' + money(i.old) + '</s>' + money(i.p) + ' <small>' + L("sum") + '</small></span>' : '<span class="price">' + money(i.p) + ' <small>' + L("sum") + '</small></span>'; }
 
 function renderNav() {
   var pop = '<button class="chip' + (curCat === null && !query ? " on" : "") + '" data-c="">' + L("popular") + '</button>', h = "";
@@ -549,7 +575,7 @@ function renderCart() {
     '<div class="t"><span>' + L("total") + "</span><span>" + money(s) + cur + "</span></div>" : "";
   var hint = $("freeHint");
   if (!keys.length || type !== "d") { hint.style.display = "none"; }
-  else if (free) { hint.style.display = ""; hint.className = "hint ok"; hint.textContent = L("freeOk"); }
+  else if (free) { hint.style.display = ""; hint.className = "hint ok"; hint.textContent = L("promoFree"); }
   else { hint.style.display = ""; hint.className = "hint"; hint.textContent = L("freeMore"); }
   
   $("checkout").style.display = keys.length ? "" : "none";
@@ -587,7 +613,8 @@ function buildText(paid) {
   lines = lines.concat(o.items);
   lines.push("", "Блюд: " + o.cnt + " шт.");
   lines.push("💰 Итого: " + money(o.sum) + " сум");
-  if (o.type === "d") lines.push("🚗 Доставка: до 2 км — за счёт ресторана, дальше Яндекс за счёт клиента (в сумму не входит)");
+  if (o.promo) lines.push("🎄 Акция: брискет Smoky Bull −10% (" + money(ITEMS[PROMO ? PROMO.id : "r07_01"].old || 420000) + " → " + money(o.promo) + " сум)");
+  if (o.type === "d") lines.push(o.promo ? "🚗 Доставка: БЕСПЛАТНО по Ташкенту (акция на брискет)" : "🚗 Доставка: до 2 км — за счёт ресторана, дальше Яндекс за счёт клиента (в сумму не входит)");
   if (paid) lines.push("", "💳 Статус: Оплачено ✅\n(клиент нажал «Я оплатил» — сверьте поступление " + money(o.sum) + " сум в Click / Payme)");
   else lines.push("", "💳 Статус: ⏳ ожидает оплаты\n(клиент перешёл к оплате. Если в Click / Payme пришли " + money(o.sum) + " сум, а подтверждения нет — заказ оплачен, просто клиент не вернулся на сайт. Позвоните клиенту.)");
   if (o.sets) lines.push("⏰ В заказе «Что на обед?»: доставка с 12:00 до 13:00");
@@ -613,7 +640,7 @@ function submit() {
   try { localStorage.setItem("driada_user", JSON.stringify({ n: n, ph: ph, a: a, pin: PIN })); } catch (e) {}
   ORDER = { id: orderId(), n: n.slice(0, 60), ph: ph, a: a.slice(0, 250), c: c.slice(0, 400), pin: type === "d" ? PIN : null, type: type, lang: lang,
     items: Object.keys(cart).map(function (k) { var i = ITEMS[k]; return "• " + i.n + " × " + cart[k] + " = " + money(i.p * cart[k]) + " сум"; }),
-    cnt: count(), sum: total(), sets: hasSets(), t: Date.now() };
+    cnt: count(), sum: total(), sets: hasSets(), promo: promoInCart() ? PROMO.price : 0, t: Date.now() };
   sendOrder();
 }
 
@@ -774,6 +801,10 @@ $("payBack").addEventListener("click", hidePay);
 try { var u = JSON.parse(localStorage.getItem("driada_user") || "null"); if (u) { $("n").value = u.n || ""; $("ph").value = u.ph || ""; $("a").value = u.a || ""; } } catch (e) {}
 
 try { var pd = JSON.parse(localStorage.getItem("driada_pending") || "null"); if (pd && pd.mid && Date.now() - pd.t < 3 * 3600 * 1000) ORDER = pd; else localStorage.removeItem("driada_pending"); } catch (e) {}
+if (PROMO) {
+  $("promo").classList.add("on");
+  $("promo").addEventListener("click", function () { if (!cart[PROMO.id]) change(PROMO.id, 1); openCart(); });
+}
 initSlider(); applyLang();
 if (ORDER && ORDER.mid && !count()) openCart();
 </script>
