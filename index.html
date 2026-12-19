@@ -267,50 +267,15 @@ button{font-family:inherit;cursor:pointer;border:0}
 .card .ph{background-size:cover;background-position:center}
 .card .ph img{opacity:0;transition:opacity .25s ease}
 .card .ph img.ld{opacity:1}
-
-/* ===== Новогоднее оформление шапки (включается само 1 дек – 15 янв) ===== */
-.ny .top{overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#164a36 0%,#0f2a20 70%)}
-.ny .top>.wrap{position:relative;z-index:2}
-.ny-snow{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:none}
-.ny .ny-snow{display:block}
-.ny-br{position:absolute;top:-3px;width:104px;height:65px;z-index:1;pointer-events:none;display:none}
-.ny .ny-br{display:block}
-.ny-br.l{left:-12px}.ny-br.r{right:-14px;transform:scaleX(-1)}
-.ny-br .lt{animation:nyTw 2.4s ease-in-out infinite}
-.ny-br .lt:nth-of-type(2n){animation-delay:.8s}.ny-br .lt:nth-of-type(3n){animation-delay:1.6s}
-.ny-br.r .orn{display:none}
-@keyframes nyTw{0%,100%{opacity:1}50%{opacity:.35}}
-.logo .nm b{position:relative}
-.ny-hat{position:absolute;left:-9px;top:-15px;width:34px;height:27px;transform:rotate(-16deg);pointer-events:none;display:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
-.ny .ny-hat{display:block}
-.ny .search::before{content:"";position:absolute;left:16px;right:16px;top:-5px;height:12px;z-index:1;pointer-events:none;
- background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M0 7 Q4 1 10 4 Q15 0 22 4 Q28 1 34 5 Q40 0 47 4 Q53 2 58 5 Q65 0 72 4 Q78 1 84 5 Q90 0 97 4 Q103 1 109 5 Q115 1 120 6 L120 8 Q117 12 113 8 Q108 10 100 8 Q95 12 90 8 Q80 10 70 8 Q66 12 62 8 Q50 10 40 8 Q35 12 30 8 Q20 10 12 8 Q7 12 3 8 L0 8 Z' fill='%23fff'/%3E%3C/svg%3E") center/100% 100% no-repeat;
- filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
-@media (prefers-reduced-motion:reduce){.ny-br .lt{animation:none}}
 </style>
 </head>
 <body>
 
 <header class="top">
-  <canvas class="ny-snow" id="nySnow" aria-hidden="true"></canvas><svg class="ny-br l" viewBox="0 0 118 74" aria-hidden="true"><g stroke-linecap="round">
-<path d="M-2 10 Q40 20 112 8" stroke="#4a3020" stroke-width="3" fill="none"/>
-<g stroke="#1f6b45" stroke-width="2.2"><path d="M2 10 l-5 12"/><path d="M2 10 l5 11"/><path d="M8 10 l-5 12"/><path d="M8 10 l5 11"/><path d="M14 11 l-5 12"/><path d="M14 11 l5 11"/><path d="M20 12 l-5 12"/><path d="M20 12 l5 11"/><path d="M26 12 l-5 12"/><path d="M26 12 l5 11"/><path d="M32 13 l-5 12"/><path d="M32 13 l5 11"/><path d="M38 13 l-5 12"/><path d="M38 13 l5 11"/><path d="M44 13 l-5 12"/><path d="M44 13 l5 11"/><path d="M50 13 l-5 12"/><path d="M50 13 l5 11"/><path d="M56 14 l-5 12"/><path d="M56 14 l5 11"/><path d="M62 13 l-5 12"/><path d="M62 13 l5 11"/><path d="M68 14 l-5 12"/><path d="M68 14 l5 11"/><path d="M74 14 l-5 12"/><path d="M74 14 l5 11"/><path d="M80 13 l-5 12"/><path d="M80 13 l5 11"/><path d="M86 13 l-5 12"/><path d="M86 13 l5 11"/><path d="M92 13 l-5 12"/><path d="M92 13 l5 11"/><path d="M98 12 l-5 12"/><path d="M98 12 l5 11"/><path d="M104 12 l-5 12"/><path d="M104 12 l5 11"/></g><g stroke="#2e8a5a" stroke-width="1.6"><path d="M5 10 l-7 6"/><path d="M11 10 l-7 6"/><path d="M17 11 l-7 6"/><path d="M23 12 l-7 6"/><path d="M29 12 l-7 6"/><path d="M35 13 l-7 6"/><path d="M41 13 l-7 6"/><path d="M47 13 l-7 6"/><path d="M53 13 l-7 6"/><path d="M59 14 l-7 6"/><path d="M65 13 l-7 6"/><path d="M71 14 l-7 6"/><path d="M77 14 l-7 6"/><path d="M83 13 l-7 6"/><path d="M89 13 l-7 6"/><path d="M95 13 l-7 6"/><path d="M101 12 l-7 6"/><path d="M107 12 l-7 6"/></g></g>
-<path d="M4 9 Q22 2 40 10 Q58 3 78 9 Q92 4 104 8 Q90 13 72 12 Q55 15 38 13 Q20 15 4 12Z" fill="#fff" opacity=".92"/>
-<path d="M6 16 Q40 44 96 14" stroke="#333" stroke-width=".8" fill="none" opacity=".6"/>
-<circle class="lt" cx="20" cy="25" r="3.2" fill="#ffd54a"/><circle class="lt" cx="38" cy="31" r="3.2" fill="#ff5a5a"/><circle class="lt" cx="57" cy="32" r="3.2" fill="#7fe3ff"/><circle class="lt" cx="75" cy="27" r="3.2" fill="#ffd54a"/><circle class="lt" cx="90" cy="20" r="3" fill="#ff5a5a"/>
-<g class="orn"><path d="M66 35 V14" stroke="#c9a54a" stroke-width=".8"/><circle cx="66" cy="40" r="5" fill="#d23a3a"/><circle cx="64.5" cy="38.5" r="1.4" fill="#fff" opacity=".7"/></g>
-</svg><svg class="ny-br r" viewBox="0 0 118 74" aria-hidden="true"><g stroke-linecap="round">
-<path d="M-2 10 Q40 20 112 8" stroke="#4a3020" stroke-width="3" fill="none"/>
-<g stroke="#1f6b45" stroke-width="2.2"><path d="M2 10 l-5 12"/><path d="M2 10 l5 11"/><path d="M8 10 l-5 12"/><path d="M8 10 l5 11"/><path d="M14 11 l-5 12"/><path d="M14 11 l5 11"/><path d="M20 12 l-5 12"/><path d="M20 12 l5 11"/><path d="M26 12 l-5 12"/><path d="M26 12 l5 11"/><path d="M32 13 l-5 12"/><path d="M32 13 l5 11"/><path d="M38 13 l-5 12"/><path d="M38 13 l5 11"/><path d="M44 13 l-5 12"/><path d="M44 13 l5 11"/><path d="M50 13 l-5 12"/><path d="M50 13 l5 11"/><path d="M56 14 l-5 12"/><path d="M56 14 l5 11"/><path d="M62 13 l-5 12"/><path d="M62 13 l5 11"/><path d="M68 14 l-5 12"/><path d="M68 14 l5 11"/><path d="M74 14 l-5 12"/><path d="M74 14 l5 11"/><path d="M80 13 l-5 12"/><path d="M80 13 l5 11"/><path d="M86 13 l-5 12"/><path d="M86 13 l5 11"/><path d="M92 13 l-5 12"/><path d="M92 13 l5 11"/><path d="M98 12 l-5 12"/><path d="M98 12 l5 11"/><path d="M104 12 l-5 12"/><path d="M104 12 l5 11"/></g><g stroke="#2e8a5a" stroke-width="1.6"><path d="M5 10 l-7 6"/><path d="M11 10 l-7 6"/><path d="M17 11 l-7 6"/><path d="M23 12 l-7 6"/><path d="M29 12 l-7 6"/><path d="M35 13 l-7 6"/><path d="M41 13 l-7 6"/><path d="M47 13 l-7 6"/><path d="M53 13 l-7 6"/><path d="M59 14 l-7 6"/><path d="M65 13 l-7 6"/><path d="M71 14 l-7 6"/><path d="M77 14 l-7 6"/><path d="M83 13 l-7 6"/><path d="M89 13 l-7 6"/><path d="M95 13 l-7 6"/><path d="M101 12 l-7 6"/><path d="M107 12 l-7 6"/></g></g>
-<path d="M4 9 Q22 2 40 10 Q58 3 78 9 Q92 4 104 8 Q90 13 72 12 Q55 15 38 13 Q20 15 4 12Z" fill="#fff" opacity=".92"/>
-<path d="M6 16 Q40 44 96 14" stroke="#333" stroke-width=".8" fill="none" opacity=".6"/>
-<circle class="lt" cx="20" cy="25" r="3.2" fill="#ffd54a"/><circle class="lt" cx="38" cy="31" r="3.2" fill="#ff5a5a"/><circle class="lt" cx="57" cy="32" r="3.2" fill="#7fe3ff"/><circle class="lt" cx="75" cy="27" r="3.2" fill="#ffd54a"/><circle class="lt" cx="90" cy="20" r="3" fill="#ff5a5a"/>
-<g class="orn"><path d="M66 35 V14" stroke="#c9a54a" stroke-width=".8"/><circle cx="66" cy="40" r="5" fill="#d23a3a"/><circle cx="64.5" cy="38.5" r="1.4" fill="#fff" opacity=".7"/></g>
-</svg>
   <div class="wrap">
     <div class="row">
       <div class="logo">
-        <img src="logo.jpg" alt="Driada"><span class="nm"><b><svg class="ny-hat" viewBox="0 0 40 32" aria-hidden="true"><path d="M5 24 Q8 8 22 4 Q33 2 37 14 Q33 11 30 12 Q31 18 33 24Z" fill="#d62b2b"/><path d="M22 4 Q30 3 34 9 Q28 6 24 8Z" fill="#a51d1d" opacity=".6"/><rect x="2" y="21" width="34" height="8" rx="4" fill="#fff"/><circle cx="37" cy="15" r="3.6" fill="#fff"/></svg>Driada</b><small>ECO RESTO-BAR</small></span>
+        <img src="logo.jpg" alt="Driada"><span class="nm"><b>Driada</b><small>ECO RESTO-BAR</small></span>
       </div>
       <div class="lang" id="lang"><button type="button" data-l="uz">UZ</button><button type="button" data-l="ru">RU</button></div>
       <button class="cartbtn" id="cartTop" type="button" aria-label="Корзина">
@@ -330,7 +295,7 @@ button{font-family:inherit;cursor:pointer;border:0}
   <div class="layout">
     <div>
       <button class="promo" id="promo" type="button" aria-label="Смокер брискет со скидкой 10%">
-        <img src="promo_brisket.webp?v=14" alt="Смокер брискет Smoky Bull — всего за 1 кг 379 000 сум" decoding="async" fetchpriority="high">
+        <img src="promo_brisket.webp?v=15" alt="Смокер брискет Smoky Bull — всего за 1 кг 379 000 сум" decoding="async" fetchpriority="high">
         <span class="pb" data-i="promoBonus"></span>
       </button>
 
@@ -849,34 +814,6 @@ if (PROMO) {
 }
 initSlider(); applyLang();
 if (ORDER && ORDER.mid && !count()) openCart();
-</script>
-<script>
-/* Новогодний снег в шапке: только внутри зелёного блока, плавно, тает внизу. Сам включается 1 дек – 15 янв */
-(function(){
-  var d=new Date(), m=d.getMonth(), day=d.getDate();
-  var on=/[?&]ny=1/.test(location.search) || m===11 || (m===0 && day<=15);
-  if(!on) return;
-  document.documentElement.classList.add('ny');
-  var cv=document.getElementById('nySnow'); if(!cv||!cv.getContext) return;
-  var top=cv.parentNode, cx=cv.getContext('2d'), W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2), F=[], raf=0, last=0;
-  var still=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function mk(y){ var r=Math.random(); return {x:Math.random()*W, y:y==null?Math.random()*H:-6, r:0.9+r*r*2.8, v:10+r*22, a:0.45+Math.random()*0.5, p:Math.random()*6.28, w:0.4+Math.random()*0.9, s:6+Math.random()*12}; }
-  function size(){ var b=top.getBoundingClientRect(); if(Math.abs(b.width-W)<1&&Math.abs(b.height-H)<1&&F.length)return; W=b.width; H=b.height; cv.width=W*dpr; cv.height=H*dpr; cx.setTransform(dpr,0,0,dpr,0,0);
-    var n=Math.round(Math.min(85,Math.max(34,W*H/4000))); while(F.length<n)F.push(mk()); F.length=n; draw(); }
-  function draw(){ cx.clearRect(0,0,W,H); cx.fillStyle='#fff';
-    for(var i=0;i<F.length;i++){ var f=F[i], fade=f.y>H-28?Math.max(0,(H-f.y)/28):1;
-      cx.globalAlpha=f.a*fade; cx.beginPath(); cx.arc(f.x+Math.sin(f.p)*f.s,f.y,f.r,0,6.283); cx.fill(); }
-    cx.globalAlpha=1; }
-  function step(t){ var dt=Math.min(0.05,(t-(last||t))/1000); last=t;
-    for(var i=0;i<F.length;i++){ var f=F[i]; f.y+=f.v*dt; f.p+=f.w*dt; if(f.y>H+4){ F[i]=mk(-1); } }
-    draw(); raf=requestAnimationFrame(step); }
-  function start(){ if(!raf&&!still){ last=0; raf=requestAnimationFrame(step);} }
-  function stop(){ if(raf){cancelAnimationFrame(raf); raf=0;} }
-  size(); start();
-  window.addEventListener('resize',size);
-  if(window.ResizeObserver) new ResizeObserver(size).observe(top);
-  document.addEventListener('visibilitychange',function(){ document.hidden?stop():start(); });
-})();
 </script>
 </body>
 </html>
