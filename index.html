@@ -59,6 +59,8 @@ button{font-family:inherit;cursor:pointer;border:0}
 .semiB .p{display:block;font-size:12.5px;color:#cfe7da;margin-top:6px;line-height:1.35}
 .semiB .go2{display:inline-block;margin-top:12px;background:#f5b301;color:#0f2a20;font-weight:800;font-size:14px;padding:10px 16px;border-radius:999px;animation:pulse 1.8s infinite}
 .slide[data-c]{cursor:pointer}
+.chip.paused{background:#d9dad6;color:#6b706c}
+.chip.paused.on{background:#8b908c;color:#fff}
 .chip.promo{background:var(--red);color:#fff;box-shadow:0 0 0 2px rgba(47,168,101,.35)}
 
 /* новогодняя акция: брискет */
@@ -383,8 +385,9 @@ var CFG = {
   chat: "@driada_tg",              // группа для заказов
   phone: "+998 99 010 22 20",
   popular: ["c01","c02","c03","c07","s03","s10","r07_01","r02_03","r08_11","r09_03","r02_07","r07_03"],
-  // СТОП на бизнес-ланчи: true = на стопе, false = снова в продаже
-  lunchStop: true,
+  // СТОП на бизнес-ланчи: последний день стопа включительно (время Ташкента), на следующий день включатся сами.
+  // Включить раньше: lunchStopTo: ""
+  lunchStopTo: "2027-01-11",
   recommend: ["r10_01","r02_08","r08_06","r16_04"],
   // Новогодняя акция: брискет −10% + бесплатная доставка по Ташкенту.
   // Баннер и скидка работают с from 00:00 до конца дня to (время Ташкента), потом исчезают сами.
@@ -415,7 +418,7 @@ var T = {
     closed:"Заказ принят ✅ Доставка работает с 11:00 до 23:00 — привезём после открытия.",
     revH:"Вам понравилось?", revP:"Оставьте отзыв о Driada в Google — это очень помогает нам.", revBtn:"⭐ Оставить отзыв",
     setsInfo:"⏰ «Что на обед?»: заказы принимаем до 11:00. Доставляем с 12:00 до 13:00.",
-    offBtn:"Временно недоступно", offInfo:"⏸ Бизнес-ланчи временно не принимаем. Выберите блюда из основного меню 🍽", offCart:"Бизнес-ланчи временно недоступны, мы убрали их из корзины",
+    offBtn:"Временно недоступно", offInfo:"⏸ Бизнес-ланчи приостановлены до 11 января включительно. Выберите блюда из основного меню 🍽", offCart:"Бизнес-ланчи временно недоступны, мы убрали их из корзины",
     payH:"💳 Оплата заказа", payP:"Оплатите {sum} одним из способов. Сумму введите вручную. Доставка в сумму не входит.",
     clickBtn:"Оплатить через Click", paymeH:"Payme или приложение банка", paymeP:"Отсканируйте QR в Payme, Click, Uzum или приложении банка. С телефона: сохраните QR и выберите «Сканировать из галереи».",
     saveQr:"⬇ Сохранить QR", clickQrH:"QR для Click", payDone:"✅ Я оплатил(а)", paySkip:"Пропустить — оплачу при получении", payBack:"← Изменить данные", toPay:"Перейти к оплате →",
@@ -435,7 +438,7 @@ var T = {
     closed:"Buyurtma qabul qilindi ✅ Yetkazib berish 11:00 dan 23:00 gacha — ochilgandan keyin olib boramiz.",
     revH:"Sizga yoqdimi?", revP:"Google'da Driada haqida fikr qoldiring — bu bizga juda yordam beradi.", revBtn:"⭐ Fikr qoldirish",
     setsInfo:"⏰ «Tushlikka nima?»: buyurtmalar soat 11:00 gacha qabul qilinadi. Yetkazib berish 12:00 dan 13:00 gacha.",
-    offBtn:"Vaqtincha mavjud emas", offInfo:"⏸ Biznes-lanchlar vaqtincha qabul qilinmayapti. Asosiy menyudan taom tanlang 🍽", offCart:"Biznes-lanchlar vaqtincha mavjud emas, ularni savatdan olib tashladik",
+    offBtn:"Vaqtincha mavjud emas", offInfo:"⏸ Biznes-lanchlar 11-yanvargacha (shu kun ham) to'xtatilgan. Asosiy menyudan taom tanlang 🍽", offCart:"Biznes-lanchlar vaqtincha mavjud emas, ularni savatdan olib tashladik",
     payH:"💳 Buyurtmani to'lash", payP:"{sum} miqdorini quyidagi usullardan biri orqali to'lang. Summani qo'lda kiriting. Yetkazib berish summaga kirmaydi.",
     clickBtn:"Click orqali to'lash", paymeH:"Payme yoki bank ilovasi", paymeP:"QR kodni Payme, Click, Uzum yoki bank ilovasida skanerlang. Telefondan: QR ni saqlang va «Galereyadan skanerlash» ni tanlang.",
     saveQr:"⬇ QR ni saqlash", clickQrH:"Click uchun QR", payDone:"✅ To'ladim", paySkip:"O'tkazib yuborish — qabul qilganda to'layman", payBack:"← Ma'lumotlarni o'zgartirish", toPay:"To'lovga o'tish →",
@@ -454,9 +457,8 @@ function ct(c) { return lang === "uz" ? c.tu : c.t; }
 
 var ITEMS = {}, CATS = window.MENU.cats;
 CATS.forEach(function (c) { c.items.forEach(function (i) { i.cat = c.id; ITEMS[i.id] = i; }); });
-var STOP = !!CFG.lunchStop, DROPPED = false;
+var STOP = !!CFG.lunchStopTo && Date.now() <= Date.parse(CFG.lunchStopTo + "T23:59:59+05:00"), DROPPED = false;
 if (STOP) {
-  CATS = CATS.filter(function (c) { return c.id !== "cat1"; }).concat(CATS.filter(function (c) { return c.id === "cat1"; }));
   CFG.slides = CFG.slides.filter(function (s) { return s.go !== "cat1"; });
 }
 function off(id) { return STOP && !!ITEMS[id] && ITEMS[id].cat === "cat1"; }
@@ -501,7 +503,7 @@ function price(i) { return i.old ? '<span class="price sale"><s>' + money(i.old)
 function renderNav() {
   var pop = '<button class="chip' + (curCat === null && !query ? " on" : "") + '" data-c="">' + L("popular") + '</button>', h = "";
   if (STOP) h = pop;
-  CATS.forEach(function (c, n) { h += '<button class="chip' + (c.id === "semi" ? " hot" : "") + (curCat === c.id ? " on" : "") + '" data-c="' + c.id + '">' + c.e + " " + esc(ct(c)) + "</button>"; if (n === 1 && !STOP) h += pop; });
+  CATS.forEach(function (c, n) { h += '<button class="chip' + (c.id === "semi" ? " hot" : "") + (STOP && c.id === "cat1" ? " paused" : "") + (curCat === c.id ? " on" : "") + '" data-c="' + c.id + '">' + c.e + " " + esc(ct(c)) + "</button>"; if (n === 1 && !STOP) h += pop; });
   $("nav").innerHTML = h;
   $("semiB").style.display = curCat === "semi" ? "none" : "";
 }
