@@ -202,6 +202,8 @@ button{font-family:inherit;cursor:pointer;border:0}
 .toast{position:fixed;left:50%;top:18px;transform:translateX(-50%) translateY(-120px);background:var(--black);color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:600;z-index:80;transition:transform .3s}
 .toast.on{transform:translateX(-50%) translateY(0)}
 
+.pz{display:none;background:var(--black);color:#fff;border-radius:var(--r);padding:16px 18px;margin:14px 0}
+.pz.on{display:block}.pz b{display:block;font-size:18px;margin-bottom:4px}.pz span{font-size:14px;line-height:1.45;color:#cfe7da}
 .lang{display:flex;background:#1a3a2d;border-radius:999px;padding:3px;margin-left:auto}
 .lang button{background:none;color:#cfe7da;font-weight:700;font-size:12px;padding:6px 10px;border-radius:999px}
 .lang button.on{background:var(--red);color:#fff}
@@ -297,6 +299,7 @@ button{font-family:inherit;cursor:pointer;border:0}
 </header>
 
 <main class="wrap">
+  <div class="pz" id="pz" role="status"><b data-i="pzH"></b><span data-i="pzP"></span></div>
   <div class="layout">
     <div>
       <button class="promo" id="promo" type="button" aria-label="Смокер брискет со скидкой 10%">
@@ -388,6 +391,10 @@ var CFG = {
   // СТОП на бизнес-ланчи: последний день стопа включительно (время Ташкента), на следующий день включатся сами.
   // Включить раньше: lunchStopTo: ""
   lunchStopTo: "2027-01-11",
+  // ПАУЗА заказов на праздники (время Ташкента): с from 00:00, в день open в 00:00 всё включится само.
+  // Меню видно, заказать нельзя. Включить раньше: pause: null
+  // Посмотреть заранее: weblick.github.io/Driada/?pause=1
+  pause: { from: "2026-12-31", open: "2027-01-03" },
   recommend: ["r10_01","r02_08","r08_06","r16_04"],
   // Новогодняя акция: брискет −10% + бесплатная доставка по Ташкенту.
   // Баннер и скидка работают с from 00:00 до конца дня to (время Ташкента), потом исчезают сами.
@@ -404,7 +411,8 @@ var CFG = {
 };
 
 var T = {
-  ru: { cart:"Корзина", search:"Поиск блюд…", all:"Все блюда →", rec:"Рекомендуем", chefH:"Готовим<br><b>с любовью</b>", chefP:"Вкусно. Быстро. Для вас.",
+  ru: { pzH:"С Новым годом! 🎄", pzP:"Заказы временно не принимаем. Снова ждём вас с 3 января, а меню можно посмотреть уже сейчас.", pzBtn:"С 3 января", pzT:"Заказы временно не принимаем. Ждём вас с 3 января 🎄",
+    cart:"Корзина", search:"Поиск блюд…", all:"Все блюда →", rec:"Рекомендуем", chefH:"Готовим<br><b>с любовью</b>", chefP:"Вкусно. Быстро. Для вас.",
     freeH:"Бесплатная доставка<br>в радиусе", dishes:"2 км", addr:"Eco Resto-Bar · г. Ташкент, ул. Буюк Ипак Йули, 418 (ориентир: клиника Cardio Life)", hours:"заказы 24/7 · доставка 11:00–23:00",
     yourOrder:"Ваш заказ", deliv:"🚗 Доставка", pick:"🏃 Самовывоз", name:"Имя", eName:"Введите имя", phone:"Телефон", ePhone:"Номер полностью: +998 XX XXX XX XX",
     mapL:"📍 Отметьте точку доставки на карте", mapHint:"Нажмите на карту или передвиньте метку", mapOk:"✅ Точка выбрана", geoBtn:"🎯 Моё место", geoErr:"Не удалось определить местоположение. Отметьте точку на карте вручную.", eMap:"Отметьте адрес на карте", addrL:"Дом, подъезд, квартира, ориентир", addrP:"Улица, дом, кв., ориентир", eAddr:"Укажите адрес", comm:"Комментарий", commP:"Время доставки, подъезд, пожелания…",
@@ -424,7 +432,8 @@ var T = {
     saveQr:"⬇ Сохранить QR", clickQrH:"QR для Click", payDone:"✅ Я оплатил(а)", paySkip:"Пропустить — оплачу при получении", payBack:"← Изменить данные", toPay:"Перейти к оплате →",
     payNote:"После перевода нажмите «Я оплатил(а)». Менеджер сверит поступление.", okP3:"Номер заказа: {id}. Менеджер перезвонит для подтверждения.",
     okP2:"Номер заказа: {id}. Менеджер проверит предоплату и перезвонит для подтверждения." },
-  uz: { cart:"Savat", search:"Taom qidirish…", all:"Barcha taomlar →", rec:"Tavsiya qilamiz", chefH:"Mehr bilan<br><b>tayyorlaymiz</b>", chefP:"Mazali. Tez. Siz uchun.",
+  uz: { pzH:"Yangi yilingiz bilan! 🎄", pzP:"Buyurtmalar vaqtincha qabul qilinmaydi. Sizni 3-yanvardan yana kutamiz, menyuni esa hozir ham ko'rishingiz mumkin.", pzBtn:"3-yanvardan", pzT:"Buyurtmalar vaqtincha qabul qilinmaydi. Sizni 3-yanvardan kutamiz 🎄",
+    cart:"Savat", search:"Taom qidirish…", all:"Barcha taomlar →", rec:"Tavsiya qilamiz", chefH:"Mehr bilan<br><b>tayyorlaymiz</b>", chefP:"Mazali. Tez. Siz uchun.",
     freeH:"Bepul yetkazib berish", dishes:"2 km radiusda", addr:"Eco Resto-Bar · Toshkent sh., Buyuk Ipak Yo'li ko'chasi, 418 (mo'ljal: Cardio Life klinikasi)", hours:"buyurtmalar 24/7 · yetkazish 11:00–23:00",
     yourOrder:"Buyurtmangiz", deliv:"🚗 Yetkazib berish", pick:"🏃 Olib ketish", name:"Ism", eName:"Ismingizni kiriting", phone:"Telefon", ePhone:"To'liq raqam: +998 XX XXX XX XX",
     mapL:"📍 Yetkazish nuqtasini xaritada belgilang", mapHint:"Xaritaga bosing yoki belgini suring", mapOk:"✅ Nuqta tanlandi", geoBtn:"🎯 Mening joyim", geoErr:"Joylashuvni aniqlab bo'lmadi. Nuqtani xaritada qo'lda belgilang.", eMap:"Manzilni xaritada belgilang", addrL:"Uy, podyezd, xonadon, mo'ljal", addrP:"Ko'cha, uy, xonadon, mo'ljal", eAddr:"Manzilni kiriting", comm:"Izoh", commP:"Yetkazish vaqti, podyezd, istaklar…",
@@ -461,6 +470,11 @@ var STOP = !!CFG.lunchStopTo && Date.now() <= Date.parse(CFG.lunchStopTo + "T23:
 if (STOP) {
   CFG.slides = CFG.slides.filter(function (s) { return s.go !== "cat1"; });
 }
+function paused() {
+  var P = CFG.pause; if (!P) return false;
+  if (/[?&]pause=1/.test(location.search)) return true;
+  var now = Date.now(); return now >= Date.parse(P.from + "T00:00:00+05:00") && now < Date.parse(P.open + "T00:00:00+05:00");
+}
 function off(id) { return STOP && !!ITEMS[id] && ITEMS[id].cat === "cat1"; }
 var PROMO = (function () {
   var P = CFG.promo; if (!P || !ITEMS[P.id]) return null;
@@ -494,6 +508,7 @@ function setsBox() { return '<div class="hint big" style="grid-column:1/-1;margi
 
 function ctl(id) {
   if (off(id)) return '<span class="offb">' + L("offBtn") + '</span>';
+  if (paused()) return '<span class="offb">' + L("pzBtn") + '</span>';
   var q = cart[id] || 0;
   if (!q) return '<button class="add" type="button" data-a="+" data-id="' + id + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21.5 8H6"/></svg>' + L("toCart") + '</button>';
   return '<div class="qty"><button type="button" data-a="-" data-id="' + id + '">−</button><span>' + q + '</span><button type="button" data-a="+" data-id="' + id + '">+</button></div>';
@@ -567,13 +582,14 @@ function refreshCtl() {
   });
   var n = count();
   $("badge").textContent = n; $("badge").classList.toggle("on", n > 0);
-  $("bar").classList.toggle("on", n > 0);
+  $("bar").classList.toggle("on", n > 0 && !paused());
   $("barCnt").textContent = n; $("barSum").textContent = money(total()) + " " + L("sum");
   if ($("sheet").classList.contains("on") && $("cartBox").style.display !== "none") renderCart();
 }
 
 function change(id, d) {
   if (off(id)) return;
+  if (paused()) { toast(L("pzT")); refreshCtl(); return; }
   var q = (cart[id] || 0) + d;
   if (q <= 0) delete cart[id]; else cart[id] = Math.min(q, 99);
   if (d > 0 && q === 1) toast(ITEMS[id].cat === "cat1" ? L("setsInfo") : L("added") + nm(ITEMS[id]));
@@ -604,7 +620,8 @@ function renderCart() {
 }
 
 function openCart() {
-  if (ORDER && ORDER.mid && !count()) { showPay(); $("sheet").classList.add("on"); document.body.style.overflow = "hidden"; return; }
+  if (paused() && !(ORDER && ORDER.mid)) { toast(L("pzT")); return; }
+  if (ORDER && ORDER.mid && (!count() || paused())) { showPay(); $("sheet").classList.add("on"); document.body.style.overflow = "hidden"; return; }
   $("doneBox").style.display = "none"; $("payStep").style.display = "none"; $("cartBox").style.display = ""; renderCart(); $("sheet").classList.add("on"); document.body.style.overflow = "hidden"; }
 function closeCart() { $("sheet").classList.remove("on"); document.body.style.overflow = ""; }
 
@@ -650,6 +667,7 @@ function savePending() { try { if (ORDER && ORDER.mid) localStorage.setItem("dri
 
 function submit() {
   if (sending) return;
+  if (paused()) { closeCart(); applyLang(); toast(L("pzT")); return; }
   var n = $("n").value.trim(), ph = $("ph").value, a = $("a").value.trim(), c = $("c").value.trim();
   var okN = n.length >= 2, okP = ph.replace(/\D/g, "").length === 12, okA = type !== "d" || a.length >= 3, okM = type !== "d" || !!PIN;
   $("f_n").classList.toggle("bad", !okN); $("f_ph").classList.toggle("bad", !okP); $("f_a").classList.toggle("bad", !okA); $("f_m").classList.toggle("bad", !okM);
@@ -728,6 +746,7 @@ function closeDish() { $("dish").classList.remove("on"); dishId = null; if (!$("
 
 function applyLang() {
   document.documentElement.lang = lang;
+  $("pz").classList.toggle("on", paused());
   [].forEach.call(document.querySelectorAll("[data-i]"), function (el) { el.textContent = L(el.getAttribute("data-i")); });
   [].forEach.call(document.querySelectorAll("[data-ih]"), function (el) { el.innerHTML = L(el.getAttribute("data-ih")); });
   [].forEach.call(document.querySelectorAll("#lang button"), function (b) { b.classList.toggle("on", b.getAttribute("data-l") === lang); });
@@ -831,6 +850,9 @@ if (PROMO) {
   });
 }
 initSlider(); applyLang();
+/* если вкладка открыта в момент начала или конца паузы — переключаемся без перезагрузки */
+var wasPaused = paused();
+setInterval(function () { if (paused() !== wasPaused) { wasPaused = paused(); applyLang(); } }, 15000);
 if (DROPPED) { save(); toast(L("offCart")); }
 if (ORDER && ORDER.mid && !count()) openCart();
 </script>
